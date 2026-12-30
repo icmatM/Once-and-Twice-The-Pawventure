@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Once &amp; Twice · The Pawventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-label="Once and Twice's 3D adventure"></canvas>
+<svg style="position:absolute;top:0;left:0;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <symbol viewBox="0 0 32 32" id="paw"><ellipse cx="5" cy="13" rx="3.6" ry="4.8" transform="rotate(-22 5 13)"/><ellipse cx="12" cy="7" rx="3.7" ry="5"/><ellipse cx="21" cy="7.3" rx="3.7" ry="5"/><ellipse cx="27" cy="14" rx="3.6" ry="4.8" transform="rotate(23 27 14)"/><path d="M16 14C12 14 11 17 7 21S5 31 12 29Q16 27 20 29C27 31 30 25 25 20S20 14 16 14"/></symbol>
+ <symbol viewBox="0 0 32 32" id="volume"><path d="M4 11h5l8-7v24l-8-7H4z"/><path d="M21 11q5 5 0 10m4-15q9 10 0 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol viewBox="0 0 32 32" id="mute"><path d="M4 11h5l8-7v24l-8-7H4z"/><path d="M22 12l8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol viewBox="0 0 32 32" id="book"><path d="M16 8Q10 4 3 6V25Q10 23 16 27Q22 23 29 25V6Q22 4 16 8V26" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linejoin="round"/></symbol>
+ <symbol viewBox="0 0 32 32" id="treat"><g transform="rotate(-35 16 16)" fill="#ffbe24" stroke="#da7a14" stroke-width="1.6"><path d="M8 12a4.3 4.3 0 1 0-6 4a4.3 4.3 0 1 0 6 4h16a4.3 4.3 0 1 0 6-4a4.3 4.3 0 1 0-6-4Z"/></g></symbol>
+ <symbol viewBox="0 0 32 32" id="pause"><rect x="7" y="5" width="7" height="22" rx="3"/><rect x="19" y="5" width="7" height="22" rx="3"/></symbol>
+</defs></svg>
+<div id="menu">
+ <div class="brand" aria-label="Once and Twice, The Pawventure">
+ <svg viewBox="0 0 540 350" aria-hidden="true">
+  <g transform="rotate(-5 270 165)">
+   <defs><g id="words"><text x="54" y="124" font-size="153">Once</text><text x="40" y="257" font-size="181">Twice</text></g>
+   <g id="amp"><text x="434" y="129" font-size="98">&amp;</text></g></defs>
+   <use href="#words" fill="none" stroke="#214454" stroke-width="31"/>
+   <use href="#amp" fill="none" stroke="#214454" stroke-width="28"/>
+   <use href="#words" fill="#fff9e5" stroke="#fff9e5" stroke-width="10"/>
+   <use href="#amp" fill="#ffbf36" stroke="#ffbf36" stroke-width="7"/>
+   <g transform="translate(26 39) rotate(-25)"><use href="#paw" width="57" height="57" fill="#ffb633" stroke="#fff7e1" stroke-width="1.8"/></g>
+   <path fill="#bd3652" d="M28 270l90 7-3 58-85-3 22-28zm483-1-90 8 3 58 85-3-22-28z"/>
+   <rect x="71" y="261" width="396" height="62" rx="18" fill="#f65b61"/>
+   <text x="269" y="302" font-size="33" text-anchor="middle" letter-spacing="3" fill="#fffbea" stroke="#fffbea" stroke-width="1.4">THE PAWVENTURE</text>
+  </g>
+ </svg>
+ </div>
+ <button class="primary" id="play"><svg><use href="#paw"/></svg><span>Start adventure</span></button>
+ <button id="how" class="light"><svg><use href="#book"/></svg>How to play</button>
+</div>
+<div id="toolbar">
+ <div class="pill" id="count" hidden><svg><use href="#treat"/></svg><span></span></div>
+ <button id="sound" class="round" aria-label="Toggle sound" title="Toggle sound"><svg><use href="#volume"/></svg></button>
+ <button id="pauseBtn" class="round" aria-label="Pause" title="Pause (Esc)" hidden><svg><use href="#pause"/></svg></button>
+</div>
+<div id="game" hidden>
+ <button id="swap" class="pill" title="Switch dogs (Tab)"><svg><use href="#paw"/></svg><span id="dogName">Once</span><kbd>Tab</kbd></button>
+ <div id="quest"><small id="chapter"></small><span id="goal"></span></div>
+ <div id="marker"><svg><use href="#paw"/></svg></div>
+ <div id="hint" role="status"></div>
+ <div id="controls"><span><kbd>WASD</kbd> Move</span><span>Drag to look</span><span><kbd>Space</kbd> Jump</span><span><kbd>Q</kbd> <b id="ability">Sniff</b></span><span><kbd>E</kbd> Interact</span></div>
+</div>
+<div id="shade" hidden>
+ <section role="dialog" aria-modal="true" aria-labelledby="heading">
+ <div class="seal"><svg><use href="#paw"/></svg></div>
+ <small id="eyebrow"></small><h1 id="heading"></h1>
+ <div id="copy"></div>
+ <div id="buttons"></div>
+ </section>
+</div>
+<audio id="music" src="garden.mp3" preload="none" loop></audio>
+<script src="renderer.js"></script>
+<script src="dogs.js"></script>
+<script src="garden.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

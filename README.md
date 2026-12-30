@@ -1,5 +1,12 @@
 # Once & Twice · The Pawventure
 
+## 🎮 [PLAY THE GAME](https://icmatm.github.io/Once-and-Twice-The-Pawventure/)
+
+Click the link above to play directly in your browser. No download or installation required.
+
+**Recommended:** Desktop or laptop with a keyboard, mouse, and WebGL 2 support.
+
+---
 A single-player, third-person puzzle adventure built with native WebGL 2 and JavaScript for Individual Lab 3.
 
 ![Once in her teal collar and Twice with her pink bow in the garden](cover.png)
